@@ -2,8 +2,8 @@ Copyright (c) 2026 Qian Peng and Peiwei Wu
 
 The manuscript, its LaTeX source and figure, and the documentation are
 licensed under the Creative Commons Attribution 4.0 International Public
-License (CC-BY-4.0). The verification code and its JSON output are
-licensed under the MIT License (MIT).
+License (CC-BY-4.0). The verification code, its JSON output, and the Lean 4
+formalization are licensed under the MIT License (MIT).
 
 https://creativecommons.org/licenses/by/4.0/
 

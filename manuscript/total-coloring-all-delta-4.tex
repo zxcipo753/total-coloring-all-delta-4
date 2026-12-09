@@ -26,7 +26,7 @@
  \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
  ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
  \qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
-\date{December 9, 2026}
+\date{December 10, 2026}
 \makeatletter
 \renewcommand{\@maketitle}{%
   \begin{center}
@@ -1154,11 +1154,33 @@ reuse of the omitted color. The general conditional limits, concentration,
 local-lemma applications, reserve induction, and dense completion are
 proved analytically in the text.
 
+\section*{Lean 4 formalization}
+All main results of this paper---Theorem~\ref{th:total}, Theorem~\ref{th:seed}(a)--(b),
+the Corollary, and Vizing's edge-coloring theorem---are formally proved in
+Lean~4.35.0 against pinned Mathlib (commit \texttt{56a00585}) in the accompanying
+\texttt{lean/} directory (70 source files, 80{,}111 lines). The top-level specifications
+in \texttt{TCC4/\allowbreak SpecGate.lean} are stated directly on Mathlib's
+\texttt{SimpleGraph}, \texttt{Sym2}, \texttt{edgeSet}, \texttt{maxDegree}, and
+\texttt{Nat.choose}, with definitional \texttt{rfl} confirmations in
+\texttt{TCC4/\allowbreak MainTheorem.lean} and graph-isomorphism lifting to arbitrary
+finite vertex types. Both Vizing's theorem and the ordinary $\ell=3$
+prescribed-edge-palettes theorem (proved via a self-contained R\"odl nibble in place
+of an external hypergraph matching theorem) are proved in-house without additional
+axioms. The project compiles with zero warnings under \texttt{lake --wfail build} and
+contains no \texttt{sorry}, \texttt{admit}, custom axioms, or \texttt{native\_decide}.
+Every exported theorem depends solely on Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The closed
+\texttt{leanexport} proof bundle (35{,}058 declarations, 443{,}247{,}518 bytes) is
+independently accepted by \texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export}, \texttt{lake env leanchecker --fresh},
+and the independent Rust kernel \texttt{nanoda\_bin} (36{,}688 declarations checked
+with no errors).
+
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the problem,
 directed the proof strategy, and take responsibility for the content of the
 paper. AI assistants (Codex and Antigravity) contributed to proof exploration,
-verification scripting, and manuscript drafting.
+verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \bibitem{beh}

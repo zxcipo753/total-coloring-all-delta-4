@@ -1,8 +1,8 @@
 # Total coloring with three colors above the chromatic index
 
-Qian Peng and Peiwei Wu, December 9, 2026.
+Qian Peng and Peiwei Wu, December 10, 2026.
 
-[Read the preprint](total-coloring-all-delta-4.pdf) | [LaTeX source](manuscript/total-coloring-all-delta-4.tex) | [Finite verifier](verification/verify_total_coloring.py)
+[Read the preprint](total-coloring-all-delta-4.pdf) | [LaTeX source](manuscript/total-coloring-all-delta-4.tex) | [Finite verifier](verification/verify_total_coloring.py) | [Lean 4 formalization](lean/) | [Lean audit script](lean/check_lean.py)
 
 For every finite simple graph of sufficiently large maximum degree $d$,
 the total chromatic number satisfies $\chi''(G)\le\chi'(G)+3\le d+4$.
@@ -43,6 +43,31 @@ early menus, and the Class 1 conflict recoloring on finite examples.
 The manuscript gives the probabilistic and graph-theoretic existence proofs.
 [Verification summary](verification/summary.json)
 
+## Reproduce the Lean 4 formalization
+
+The `lean/` directory contains a complete end-to-end formalization in Lean 4.35.0
+against pinned Mathlib (`56a005855ea17e0b0958f73ec801ae140b0a1679`): 70 source
+files (`TCC4.lean` and 69 modules under `TCC4/`), 80,111 lines, proving Theorem 1,
+Theorem 2(a)–(b), the Corollary, and Vizing's theorem in-house (including a
+self-contained ordinary $\ell=3$ prescribed-edge-palettes proof). The top-level
+specifications in `lean/TCC4/SpecGate.lean` bind directly to Mathlib's
+`SimpleGraph`, `Sym2`, `edgeSet`, `maxDegree`, and `Nat.choose` with `rfl`
+confirmations in `lean/TCC4/MainTheorem.lean`.
+
+```sh
+cd lean
+lake --wfail build TCC4 TCC4.MainTheorem
+python3 -B check_lean.py --fresh
+```
+
+Certified checks: zero warnings, zero `sorry`/`admit`/custom axioms/`native_decide`,
+strictly standard axioms (`propext`, `Classical.choice`, `Quot.sound`), closed
+`leanexport` bundle of 35,058 declarations (443,247,518 bytes, NDJSON SHA-256
+`cc6e70493021ba55c4652270f986a11906b0f2c2183901ce7d4cd6a2ba9c49de`) accepted by
+`leanchecker --from-export`, `leanchecker-paranoid --from-export`,
+`lake env leanchecker --fresh TCC4.MainTheorem`, and `nanoda_bin` (36,688
+declarations checked with no errors).
+
 ## Build and check the files
 
 The manuscript uses Tectonic and its default TeX bundle. The fixed build
@@ -50,7 +75,7 @@ timestamp corresponds to the date on the title page.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-SOURCE_DATE_EPOCH=1796774400 tectonic manuscript/total-coloring-all-delta-4.tex
+SOURCE_DATE_EPOCH=1796860800 tectonic manuscript/total-coloring-all-delta-4.tex
 cmp manuscript/total-coloring-all-delta-4.pdf total-coloring-all-delta-4.pdf
 ```
 
@@ -64,5 +89,5 @@ copies contain the same bytes.
 - Peiwei Wu. [ORCID](https://orcid.org/0009-0008-3096-1669)
 
 The manuscript, figure, LaTeX source, and documentation use CC BY 4.0.
-The Python verifier and its JSON output use the MIT license.
+The Python verifier, its JSON output, and the Lean 4 formalization use the MIT license.
 [License text](LICENSE) | [Citation metadata](CITATION.cff)
