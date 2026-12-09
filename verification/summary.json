@@ -1,0 +1,82 @@
+{
+  "comparisons": 1539,
+  "early_list_lower_bound": ".59998",
+  "early_nonempty_lists": 31,
+  "early_ordered_menus": 20,
+  "groups": [
+    {
+      "comparisons": 6,
+      "group": "Reed rows, ordinary dichotomy and early degree"
+    },
+    {
+      "comparisons": 7,
+      "group": "pilot credit at the critical and larger seed sizes"
+    },
+    {
+      "comparisons": 9,
+      "group": "frozen lists, color-degrees and head rates"
+    },
+    {
+      "comparisons": 4,
+      "group": "board price and all cross-phase products"
+    },
+    {
+      "comparisons": 7,
+      "group": "three prefix budgets, rare erasures and aggregate cut"
+    },
+    {
+      "comparisons": 4,
+      "group": "reserve flags, extension and block quotas"
+    },
+    {
+      "comparisons": 3,
+      "group": "late permutations with column factor 25"
+    },
+    {
+      "comparisons": 9,
+      "group": "Hall peeling, parity and prescribed palettes, including p=2"
+    },
+    {
+      "comparisons": 3,
+      "group": "zero-send early lists and collision budgets"
+    },
+    {
+      "comparisons": 5,
+      "group": "ordinary clock in (1.60124, 1.60126), terminal availability in (.3411, .3412)"
+    },
+    {
+      "comparisons": 1270,
+      "group": "pilot star: exact retention polynomials, disjoint savings and both conditional errors < .003"
+    },
+    {
+      "comparisons": 31,
+      "group": "two-sided occupancy at capacities one and two, including a double arrival"
+    },
+    {
+      "comparisons": 82,
+      "group": "early menus: exact rejection law and one prefix across three stages"
+    },
+    {
+      "comparisons": 3,
+      "group": "a fixed color loses an entire shore of twins"
+    },
+    {
+      "comparisons": 96,
+      "group": "Class 1 doubling and conflict recoloring on a tree and an odd unicycle"
+    }
+  ],
+  "ordinary_clock": [
+    "1.60124",
+    "1.60126"
+  ],
+  "parity_spares": [
+    2,
+    3
+  ],
+  "pilot_star_raw_states": 625,
+  "status": "PASS",
+  "terminal_nonfull_fraction": [
+    ".3411",
+    ".3412"
+  ]
+}

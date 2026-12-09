@@ -1,0 +1,39 @@
+{
+  "title": "Total coloring with three colors above the chromatic index",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson",
+      "affiliations": []
+    }
+  ],
+  "description": "Every finite simple graph of sufficiently large maximum degree d has total chromatic number at most its chromatic index plus three. This gives d + 4 colors in general and d + 3 in Class 1. For every prescribed proper edge coloring with q >= d + 1 colors, a proper vertex coloring from the same palette can be chosen so that at most two neighbors of any vertex take the color of their common edge to it, provided every open neighborhood spans at most a fixed fraction less than one of the d(d - 1)/2 possible edges. The same incoming bound holds for arbitrary neighborhoods when q >= (1 + lambda)d for fixed positive lambda. In the locally sparse case only the conflict edges of an optimal seed need to be recolored. The unrestricted construction balances the exterior coloring and uses the ordinary prescribed-edge-palettes theorem to complete the dense cores.",
+  "keywords": [
+    "total coloring",
+    "chromatic index",
+    "local sparsity",
+    "prescribed edge palettes",
+    "probabilistic method"
+  ],
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "notes": "Correspondence may be addressed to Qian Peng at qianpeng@student.unimelb.edu.au."
+}

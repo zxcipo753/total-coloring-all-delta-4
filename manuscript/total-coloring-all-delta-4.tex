@@ -1,0 +1,1213 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.01in,top=.90in,bottom=.91in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total coloring with three colors above the chromatic index},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={2020 Mathematics Subject Classification: 05C15, 05D40},
+ pdfkeywords={total coloring, chromatic index, prescribed edge coloring, probabilistic method}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{palette}{Prescribed edge palettes}
+\newcommand{\topic}[1]{\par\addvspace{.66\baselineskip}\Needspace{3.3\baselineskip}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\allowbreak#1}}
+\DeclareMathOperator{\Ber}{Bern}
+\DeclareMathOperator{\Pois}{Pois}
+\title{Total coloring with three colors\\above the chromatic index}
+\author{Qian Peng\thanks{Corresponding author.
+ \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+ \qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\@title\par}\vspace{.9em}
+    {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vspace{.55em}
+    {\normalsize\@date\par}
+  \end{center}}
+\makeatother
+
+\begin{document}
+\maketitle
+\vspace{-.55\baselineskip}
+\begin{abstract}
+For every finite simple graph of sufficiently large maximum degree $d$, we prove
+that its total chromatic number is at most its chromatic index plus three.
+This gives $d+4$ colors in general and $d+3$ in Class~1.
+For any prescribed proper edge coloring from $q\ge d+1$ colors, we obtain a
+proper vertex coloring from the same palette in which at most two neighbors
+of each vertex take the color of their edge to it, provided every neighborhood
+misses a fixed fraction of the possible pairs, measured against $\binom d2$.
+The same conclusion holds without sparsity when $q\ge(1+\lambda)d$ for fixed
+$\lambda>0$. In the unrestricted total coloring, a balanced exterior coloring
+leaves dense cores to which we apply the prescribed-edge-palettes theorem
+of Chen, Folz, and Shan.
+\end{abstract}
+
+\section{The total coloring and the prescribed seed}\label{sec:intro}
+In a total coloring of a graph, adjacent vertices, adjacent edges, and incident
+vertex--edge pairs receive distinct colors. Write $\chi''(G)$ for the least
+number of colors required, $\chi'(G)$ for the chromatic index, and
+$d=\Delta(G)$ for the maximum degree. All graphs in the theorems are finite and
+simple. Behzad~\cite{beh} and Vizing~\cite{viz68} proposed the upper bound
+$d+2$. By Vizing's edge-coloring theorem~\cite{viz64}, $\chi'(G)$ is $d$ or
+$d+1$. The first possibility defines Class~1.
+
+\begin{theorem}\label{th:total}
+There is an absolute integer $d_0$ such that every graph $G$ with
+$d=\Delta(G)\ge d_0$ satisfies
+\[
+                   \chi''(G)\le \chi'(G)+3\le d+4.
+\]
+In particular, $\chi''(G)\le d+3$ in Class~1.
+\end{theorem}
+
+Let $[q]=\{1,\dots,q\}$ and fix a proper edge coloring
+$\phi:E(G)\to[q]$, called the \emph{seed}. When a vertex $v$ takes color
+$c$, it \emph{sends} to the other endpoint of its edge of color $c$, if
+there is one. That endpoint is the \emph{head} of the send. The incoming
+load at $w$ in a vertex coloring $f$ is
+\[
+             I_f(w)=|\{v\in N(w):f(v)=\phi(vw)\}|.
+\]
+
+\Needspace{8\baselineskip}\begin{theorem}[Prescribed seed]\label{th:seed}
+Let $G$ have maximum degree $d$ and let $\phi:E(G)\to[q]$ be any proper
+edge coloring with $q\ge d+1$. Each of the following hypotheses suffices for
+a proper $f:V(G)\to[q]$ with $I_f(w)\le2$ for all $w$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item For some fixed $\epsilon>0$, $d\ge d_0(\epsilon)$ and
+$e(G[N(v)])\le(1-\epsilon)\binom d2$ for every $v\in V(G)$.
+\item For some fixed $\lambda>0$, $d\ge d_0(\lambda)$ and
+$q\ge(1+\lambda)d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:seed}
+Under hypothesis \textup{(a)} of Theorem~\ref{th:seed}, every prescribed
+optimal edge coloring gives a total coloring with at most $\chi'(G)+3$
+colors by recoloring only the conflict edges. The conflict graph has maximum degree at most three, and each component is a tree or a unicyclic graph.
+\end{corollary}
+
+Orient each conflict edge from the endpoint taking its seed color. The
+outdegree is at most one and Theorem~\ref{th:seed} bounds the indegree by
+two. In Class~1 the cleanup reuses the color omitted by the optimal seed
+(Section~\ref{sec:dense}). For Theorem~\ref{th:total} we choose the exterior
+seed before completing the dense pieces.
+
+\topic{Earlier bounds}
+For large $d$, Hind, Molloy, and Reed~\cite{hmr} gave a polynomial-time
+total coloring with $d+8(\log d)^8$ colors. Molloy and Reed~\cite{mr}
+proved the constant-additive bound $d+10^{26}$ in this range.
+In earlier preprints we obtained $d+8$ in general and $d+7$ in Class~1
+for large $d$~\cite{eight}, and $\chi''\le\chi'+5$ at every degree for finite
+loopless multigraphs~\cite{multi}. For a prescribed seed of $d+1$ colors we
+proved incoming load two for $K_h$-free graphs with fixed $h$, and when
+every neighborhood spans at most $\eta_*d^2$ edges for an absolute
+$\eta_*>0$~\cite{sparse}. Part~(a) allows every fixed positive fraction of
+missing pairs. Its degree threshold can depend on that fraction.
+
+For graphs of order $N$, Dalal, McDonald, and Shan~\cite{dms} proved
+$d+2\lceil N/(d+1)\rceil$ and obtained $d+2$ for sufficiently large
+regular graphs of degree at least $(1+\xi)N/2$ for fixed $\xi>0$.
+Chen, Folz, and Shan's corrected Conformability Conjecture characterizes
+$(d+1)$-total colorability for large $N$ and $d\ge(N+1)/2$ and gives $d+2$
+when $d\ge(N-1)/2$~\cite{conform}. Our linear-degree result gives $d+2$
+for $d\ge\xi N$ with any fixed $\xi>0$ and sufficiently large
+$N$~\cite{linear}. The degree threshold in Theorem~\ref{th:total} is
+independent of $N$. Chen, Folz, and Shan's sharp Overfull Theorem characterizes Class~1
+by the absence of a $d$-overfull subgraph for large $N$ and
+$d\ge2\lfloor(N-1)/8\rfloor$~\cite[Theorem~1.1]{overfull}. We use their
+ordinary prescribed-edge-palettes theorem~\cite[Theorem~2.3]{overfull}.
+A self-contained proof appears in~\cite[Theorem~1.2]{linear}.
+
+\subsection*{Why separate the vertex choices?}
+Several neighbors can send to the same head in one pass, and on $K_{d,d}$
+one use of $c$ deletes $c$ from an entire shore of twins, changing a
+pointwise color-degree by $d$ in a fixed-palette nibble. At $q=d+1$,
+reserving an $r$-fraction of the colors leaves asymptotically
+$D_*=(1-r)^{-1}>1$ competitors per color in the first bin. An equalized
+pilot on the ordinary graph $H_o=H[S]$ recovers the deficit when neighbors
+repeat colors. Missing seed colors would be permanently available under a
+one-sided load bound, so we give them private virtual heads and equalize
+hit probabilities at real heads, making the exact Bernoulli-sum benchmark
+available for list lengths and color-degrees alike.
+
+At the block threshold $a=2/3$, exterior seed colors at an early pair can
+cover an entire prescribed bin. Raising $a$ to $.90$ and using the whole
+main palette leaves more than $.59998q$ colors with no outgoing send,
+while an unrevealed $h_*$-menu bounds the pair's contribution to each block.
+In Class~1, peeling low-degree vertices first allows us to correct parity
+with just $p=2$ spare colors per row (Figure~\ref{fig:plan}).
+
+\begingroup\setlength{\intextsep}{6pt}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line width=.55pt,
+ box/.style={draw=black!58, rounded corners=2pt, align=center, inner sep=4pt,
+ text width=5.9cm, minimum height=.88cm, font=\small},
+ arr/.style={-{Stealth[length=2mm]},draw=black!72},
+ every node/.style={outer sep=1pt}]
+ \node[box,fill=blue!5] (p) at (-3.45,0)
+   {\textbf{Ordinary vertices}\\Equalized pilot on $H[S]$};
+ \node[box,fill=black!4] (d) at (3.45,0)
+   {\textbf{Dense blocks}\\Pair rows and balance cut colors};
+ \node[box,fill=blue!5] (s) at (-3.45,-1.31)
+   {\textbf{Disjoint ordinary palettes}\\Test real and virtual heads};
+ \node[box,fill=black!4] (e) at (3.45,-1.31)
+   {\textbf{Early rows}\\Avoid exterior seed colors};
+ \node[box,fill=blue!5] (r) at (-3.45,-2.62)
+   {\textbf{Reserve colors}\\Incoming load at most two};
+ \node[box,fill=black!4] (l) at (3.45,-2.62)
+   {\textbf{Late rows and dense cores}\\Permute rows, peel stars, trim parity};
+ \draw[arr] (d)--(p);
+ \draw[arr] (p)--(s);
+ \draw[arr] (d)--(e);
+ \draw[arr] (s)--(r);
+ \draw[arr] (s)--(e);
+ \draw[arr] (e.south west)--(r.north east);
+ \draw[arr] (r)--(l);
+\end{tikzpicture}
+\caption{The left column proves Theorem~\ref{th:seed}. Dense blocks add early rows to the reserve repair and a final palette completion in Theorem~\ref{th:total}.}
+\label{fig:plan}
+\end{figure}\endgroup
+
+\Needspace{9\baselineskip}\topic{Parameters}
+Take the palette tolerance $\eta_{\mathrm p}$ and order $m_0$ at walk
+parameters $(1/5,3)$ from the ordinary palette theorem stated in
+Section~\ref{sec:dense}. For Theorem~\ref{th:total} set
+$\zeta=\min(10^{-4},\eta_{\mathrm p}/100)$.
+For Theorem~\ref{th:seed}(a) use
+$\zeta=\min(10^{-4},\sqrt{\min(\epsilon,1)})$. For part (b) replace $\epsilon$ by $\lambda$.
+The constants below are fixed before $d$ tends to infinity.
+\begin{equation}\label{eq:params}
+\begin{aligned}
+ &\epsilon_0=\zeta^2/100,\quad a=.90,\quad t=1-a,\quad\tau=.05,\\
+ &c_0=\bigl(\epsilon_0+(\epsilon_0/t)^2\bigr)/(2t),\quad t_e=t+c_0,\\
+ &K=\epsilon_0+(2a-1)c_0,\quad U_*=\max\{a+\epsilon_0/a,2t_e\},\quad F=.925,\\
+ &b=.0002,\quad\kappa=10^{-13},\quad\theta=\kappa/b^2,\quad
+ \nu=.00001,\quad D_e=2t_e+\nu+\theta,\\
+ &r=10^{-8}\epsilon_0,\quad\eta=r/1000,\quad\alpha=\eta/1000,\quad
+ \gamma=.01,\quad s=e^{-3\gamma},\quad g=\gamma s,\\
+ &\sigma=.000022\epsilon_0,\quad C=1.001,\quad
+ h_*=\lfloor .05/\zeta\rfloor,\quad B=B_E=\left\lceil
+ \frac{10^8h_*^2}{\min(\eta,\sigma)}\right\rceil .
+\end{aligned}
+\end{equation}
+Assume $d\ge1000/\epsilon_0$, and in the dense case $d\ge2m_0$.
+All subsequent lower bounds on $d$ depend only on these fixed parameters.
+For Theorem~\ref{th:total} put $q=d+1$. In Theorem~\ref{th:seed} the case
+$q\ge2d+1$ follows greedily by avoiding the incident seed colors and the
+colors of previously colored neighbors. Hence $d+1\le q\le2d$ in the
+construction. Put $r_q=\lfloor rq\rfloor$, $n=q-r_q$, and
+$D_*=(1-r)^{-1}$. Reserve $[q]\setminus[n]$ for repair. Partition $[n]$
+deterministically into $B$ sets $Q_j$ of sizes $m_j=n/B+O(1)$ differing
+by at most one. A local failure probability is \emph{negligible} if it is
+$O_k(q^{-k})$ for every fixed $k$, uniformly in the graph order and the seed.
+
+\section{Dense blocks and the ordinary graph}\label{sec:blocks}
+
+\topic{Regular completion}
+Take two disjoint copies of the seeded graph. For each vertex of degree
+less than $d$, join its two copies by an edge bearing a color missing at
+that vertex. These edges form a matching between the copies, and no new
+triangle uses one. After at most $d$ doublings the graph is regular. Every
+copy of $v$ has the original value of $e(G[N(v)])$, since this counts the
+triangles at $v$. Restriction to one copy preserves properness and can
+only decrease incoming loads. For Theorem~\ref{th:total} start with an optimal
+edge coloring by Vizing's theorem. In Class~1 choose each new color from
+$[d]$. The regular graph then still has a seed omitting $d+1$. In what
+follows write $\partial X$ for the cut at $X$ and $d_X(v)=|N(v)\cap X|$.
+
+\topic{Separating the dense vertices} We use a dense-neighborhood decomposition in the sense of
+Reed~\cite{reed}. For Theorem~\ref{th:total} call a center nonsparse if its open neighborhood
+misses fewer than
+$\epsilon_0\binom d2$ pairs. Choose a maximal family of closed neighborhoods $X_i=N[v_i]$ of
+nonsparse centers, subject to $|X_i\cap X_j|\le\tau d$ for $i\ne j$. Put
+$D_i=\{v:d_{X_i}(v)\ge ad\}$, $D=\bigcup_iD_i$, $S=V\setminus D$. The $D_i$ are disjoint since
+$2a-1>\tau$. For a nonsparse ball $X$ with $|X\cap X_i|=s'>\tau d$, at most $\epsilon_0d^2/2$ pairs
+between $X\cap X_i$ and $X\setminus X_i$ are missing, and $|\partial X_i|\le\epsilon_0d^2$ since
+each missing pair in the ball contributes twice to its cut. Thus $s'|X\setminus X_i|\le
+3\epsilon_0d^2/2$. Its center has at least $d-3\epsilon_0 d/(2\tau)>ad$ neighbors in $X_i$. An
+unselected nonsparse ball meets a selected one in more than $\tau d$ vertices by maximality. Thus
+every nonsparse center belongs to $D$.
+
+A member of $X_i\setminus D_i$ has more than $td$ missing neighbors in the ball. The set of these
+vertices has size $z\le\epsilon_0d/t$, and $tdz\le(\epsilon_0d^2+z^2)/2$ by counting the missing
+pairs with at least one such end. Thus $z\le c_0d$. At most $\epsilon_0d/a$ vertices are added from
+outside the ball by the cut bound. Deleting the $z$ vertices increases the cut by at most
+$(2a-1)dz$, since the change is the sum of $2d_{X_i}(v)-d$ over deleted vertices minus twice the
+edges between them. Each added vertex already sees more than half its neighbors in the retained
+ball. Consequently
+\[
+ q-c_0d\le |D_i|\le(1+\epsilon_0/a)q,\quad
+ C_i=|\partial D_i|/q^2\le K,\quad
+ d_{D_i}(v)\ge(a-c_0)d\quad(v\in D_i).
+\]
+For $v\in S$, $d_{D_i}(v)\le(a+\epsilon_0/a)q$. To prove $e(D_i,D\setminus D_i)\le\epsilon_0q^2$,
+delete from $X_i$ just the members assigned to other blocks. Such a vertex has at least $ad$
+neighbors in the ball of its assigned block. The ball intersection has size at most $\tau d$, so it
+has at most $(t+\tau)d<d/2$ neighbors in $X_i$. Deleting all these vertices decreases the cut. Add $D_i\setminus X_i$. It
+already sees at least $(a-c_0)d$ neighbors in the retained set. The resulting set contains $D_i$ and
+is disjoint from every other block. Its cut bounds $e(D_i,D\setminus D_i)$.
+
+\topic{Rows and sites} Write $|D_i|=q+s_i$. The complement inside $D_i$ has total degree
+$(q+s_i)s_i+C_iq^2$ and maximum degree at most $(t_e+\epsilon_0/a)q$. By Vizing it splits into at
+most $q/2$ matchings for large $q$. Select $\max(0,\lceil s_i+C_iq\rceil)$ edges from a largest
+matching, which is possible by averaging the matching sizes and using $(q+s_i)s_i\ge qs_i$. Form one
+row per selected nonedge and one per remaining vertex, and pad to $q$ rows. At least $C_iq$ rows are
+empty. All pairs and all singletons of exterior degree $>\zeta q$ are early. The other nonempty rows
+are late singletons. The number of \emph{members} of early rows is at most
+$[2(K+\epsilon_0/a)+K/\zeta]q+2<.051\zeta q<\nu q$. Here $K/\zeta^2<.050001$.
+
+The sites are the individual vertices of $S$ and the early rows $E$. Edges of the site graph $H$
+join sites with adjacent members, and the early rows of a block form a clique. For a site $x$
+outside block $i$, let $x_i(x)$ be the number of distinct adjacent late rows of $i$, divided by $q$.
+For a site in $D_i$ put $x_i(x)=0$. We have
+\begin{equation}\label{eq:weights}
+x_i(x)\le U_*,\qquad \sum_i x_i(x)\le1,\qquad \sum_x x_i(x)\le C_iq.
+\end{equation}
+These follow by counting exterior edges, using $2t_e q$ for the two members of a pair. At a small
+cut $C_i<\kappa$ additionally join all sites of weight $>b$ there into a clique. Each such clique has
+at most $\kappa q/b$ participants. Each participant has more than $bq$ incidences to omitted late
+neighbors in that block. We call these sites heavy there and the sites of positive weight at most
+$b$ light. The added degree at an ordinary $v$ is at most $\theta$ times its number of omitted late
+neighbors, hence at most $\theta d_D(v)$, and at an early site at most $\theta q$. Thus $d_H(v)\le
+d$ on $S$, and $d_H(e)\le D_e q<.201q$ on $E$.
+
+Let $H_o=H[S]$. If $M_G,M_o$ count nonedges in the $G$- and $H_o$-neighborhoods of $v\in S$, then
+\begin{equation}\label{eq:ordinarygraph}
+d_{H_o}(v)\le d-(1-\theta)d_D(v),\qquad
+ M_o\ge(1-\theta)M_G-(1+\theta/2)d_D(v)d-O(d).
+\end{equation}
+Deleting dense neighbors costs at most $d_D(v)d$ pairs. For an ordinary original neighbor $u$, let
+$m(u)$ count its nonneighbors among the other neighbors of $v$. Regularity gives $1+m(u)$ neighbors
+outside $N_G(v)$, so $d_D(u)\le d_D(v)+1+m(u)$. Added edges among the remaining original neighbors
+cost at most $\theta[(d_D(v)+1)d+2M_G]/2$. New neighbors can only add pairs to those counted. Since
+$M_G\ge\epsilon_0\binom d2$, either $d_D(v)\ge .20\epsilon_0d$ and
+$d_{H_o}(v)\le(1-.199\epsilon_0)d$, or $M_o\ge.298\epsilon_0d^2$ for sufficiently large $d$. For
+Theorem~\ref{th:seed} simply take $S=V$, $H_o=G$, and no blocks or early sites. The neighborhood
+hypothesis or the surplus in $q$ supplies the required list gain in Section~\ref{sec:pilot}.
+
+\topic{Balancing the exterior seed} For Theorem~\ref{th:total} discard the seed colors on internal
+block edges. Balance the exterior using the $d$ old colors in Class~1 and the $q$ old colors
+otherwise. The goal is for the counts of any two old colors in a block cut to differ by at most two.
+Among all proper exterior edge colorings from the old colors, minimize the sum of squared
+group-color incidence counts for the disjoint groups $D_i$. Ends of alternating two-color paths give
+the signed discrepancies. Link opposite signs in each group as far as possible. A maximal chain
+starting at an unpaired end terminates at another unpaired end. Ends outside all groups remain
+unpaired. Swapping along it preserves properness and cancels all linked signs. Start such a chain
+in a group of absolute discrepancy $j\ge3$. If its other end is in the same group, the absolute
+discrepancy drops to $|j-4|$. Otherwise it drops to $j-2$. If the other end is in a second group of
+absolute discrepancy $l\ge1$, that discrepancy becomes $|l-2|\le l$. The fixed two-color sums give
+a strict
+decrease in squares. Hence every group has color range at most two. Each old color occurs on at most
+$C_iq^2/d+2$ cut edges even in Class~1. The extra name $d+1$ is unused there. All subsequent sends
+use this balanced exterior seed in Theorem~\ref{th:total} and the original prescribed seed in
+Theorem~\ref{th:seed}. A matching gives an injective mate map for a fixed name.
+
+\section{Concentration and the small cuts}\label{sec:local}
+
+Our estimates must hold at every vertex even when the graph order is arbitrarily large. We first
+give the concentration bound for a single test. The local lemma in Section~\ref{sec:reserve} will
+impose all these bounds at once. A local site test is a sum of outputs in $[0,1]$ with deterministic
+weights $0\le w_x\le2$, of total mass $O(q)$ in a fixed-radius neighborhood. The tests needed here
+are neighbor counts, counts of tails of specified edges at a head (with member multiplicities), and
+the block weights in \eqref{eq:weights}. These can have $O(q^2)$ nonzero summands. Head tests have
+analogous weights. Throughout, additive $O(q/\log q)$ errors are $o(q)$, also after multiplication
+by any constant depending on \eqref{eq:params}.
+
+\begin{lemma}[Local concentration]\label{lem:concentration} Let $Y$ be a weighted local count as above, determined by independent inputs
+in a ball with $q^{O(1)}$ vertices. On deleting coordinate $i$, let $Y_i$
+denote its value with that input removed or reset to a fixed value.
+Suppose that in a common sampled graph, except with negligible probability,
+every relevant fixed-radius ball has polylogarithmic size and
+$|Y-Y_i|$ is bounded by a polylogarithmic multiple of the total test weight
+within fixed distance of $i$. Suppose also that $Y$ and its deletions
+are polynomially bounded on exceptional outcomes. Then
+$|Y-\mathbb EY|\le q/\log q$ except with negligible probability.
+In the applications deletion removes a sampled site or resets a private
+input at a head. Adjacencies and precomputed probabilities used as
+background data remain fixed.\end{lemma}
+
+\begin{proof} Let $Y$ be the count and $Y_i$ its value after deleting coordinate $i$. Then $Y_i$ is
+independent of that coordinate. Put $V=\sum_i(Y-Y_i)^2$. On the degree event all balls have size at
+most a polylogarithm $D'$. Each oscillation is bounded by $O(D')$ times the extra polylog factor,
+and summing ball weights over all coordinates costs at most $O(qD')$. Hence
+$V=O(q\,\mathrm{polylog}\,q)$. On the exception it is polynomially bounded by the deterministic
+neighborhood size. For each fixed dyadic $p\ge2$, $\|Y-\mathbb EY\|_p\le C_p\|\sqrt V\|_p$. For
+$p=2$ this follows from independent-coordinate variance decomposition and least squares. For larger
+$p$ apply that variance bound to $|Z|^{p/2}$ with deletions $|Z_i|^{p/2}$, $Z=Y-\mathbb EY$,
+$Z_i=Y_i-\mathbb EY$. The mean-value inequality and H\"older give
+\[
+ \|Z\|_p^p\le\|Z\|_{p/2}^p+
+ C'_p\{\|Z\|_p^{p-2}\|\sqrt V\|_p^2+\|\sqrt V\|_p^p\}.
+\]
+Induction proves the norm inequality. Markov with arbitrarily large fixed $p$ gives the claimed
+tail. All degree and exceptional-event bounds in this argument need hold only in the neighborhood of
+one test.\end{proof}
+
+\topic{A prefix at each block and color} At a small cut use a separate budget $.006$ for each of the
+pilot, the ordinary stages together, and the early stages together. Order positive light weights
+$x\le b$ increasingly, breaking ties by fixed identifiers. Weights below $\log^{-2}q$ are called
+tiny. Reserve $b$ of each budget for tiny weights. For nontiny contributors mark an entry if its
+prospective nontiny prefix through itself exceeds $.006-b$. Impose a local test that total
+prospective tiny weight at each relevant column is at most $b$. On success every subset of unmarked
+prospective entries has light weight at most $.006$. Use raw pilot offers, provisional choices
+within each ordinary bin, and the independent prospective menus of Section~\ref{sec:early} for the
+entire early phase. Thus the rule can erase additional sites. Its treatment of tiny weights keeps a
+single pilot retention query sufficiently short.
+
+For the probability estimate, suppose prescriptions at distinct sites at a column have joint
+probabilities at most $\beta^j$ for $j$ entries. For sites of weight at most $x$ the positive
+expansion of $\prod_v[1+(e^{\lambda x_v}-1){\bf1}_v]$ is bounded by its independent Bernoulli
+counterpart. With $\mu=\beta\sum_v x_v$, convexity gives $\log\mathbb E e^{\lambda
+Y}\le(\mu/x)(e^{\lambda x}-1)$. Thus a weight above $t'>\mu$ costs at most $(\mathrm
+e\mu/t')^{t'/x}$. Including a prescribed anchor at a distinct site gives an additional factor
+$\beta$. For independent menus one may condition on the entire anchor menu. For tiny entries take
+$x=\log^{-2}q,t'=b$. The resulting tail is negligible when $\mathrm e\mu<b$ with fixed slack.
+
+Fix a site of nontiny light weight $x$, called the anchor. Charge other sites against
+$t'=.006-2b=28b$. In all three uses $\mu\le1.01D_* K h_*$ (the bin layout estimate is proved in
+Section~\ref{sec:traffic}). Thus $\mathrm e\mu/t'<2\zeta$ and $\mathrm e\mu<b$. Since $\log u\le
+u-1$ at $u=b/x$, the other-prefix bound is at most $(x/b)(2\zeta)^{28}$. Sum over possible anchor
+entries and all blocks in which the anchor has positive weight, using \eqref{eq:weights}. A pilot
+anchor has total offer
+probability $\gamma$, an ordinary anchor has at most $m_j$ possible entries of cost $h_*/m_j$, and
+an early menu has $h_*$ entries. The resulting loss per site is at most
+$h_*(2\zeta)^{28}/b<.001\eta$. For the pilot replace $\mu$ by $\gamma D_*K$, and sum
+$n(\gamma/n)=\gamma$ over names. Even conditional on the anchor's given offer the single-anchor
+bound is less than $10^{-100}$ and $.001\eta$. When two anchors of the same name have been fixed,
+the other costs at most another $b$ at either anchor's block. The sum for the two is at most
+$2(\mathrm e\gamma D_*K/(27b))^{27}/b$. Uniformity as $\zeta$ decreases to zero follows because the
+ratios to $\eta$ are bounded by positive powers of $\zeta$ times constants. They are used before
+conditioning on simultaneous success.
+
+For concentration of marks, add a block-name node joined just to nontiny light sites sampling or
+proposing that name there. Each site touches at most $\log^2q$ such blocks per sampled name by
+\eqref{eq:weights}. A block has at most $C_iq\log^2 q$ nontiny sites. Independent raw proposals or
+samples of size at most $\max(h_*,\lceil\log^3q\rceil)$ from lists of size $\Theta(q)$ give expected
+block-name degree $O(\mathrm{polylog}\,q)$. A Chernoff bound and a polynomial union bound give a
+polylogarithmic maximum with negligible exception. Reading a prefix is then two extra steps in the
+sampled graph. Tiny-column tests use the exponential bound directly. The dense block-name graph of
+\emph{all} tiny potential incidences is never used in a bounded-differences argument.
+
+\section{An equalized pilot on the ordinary graph}\label{sec:pilot}
+
+At each ordinary site make one independent categorical draw. Offer $c$ with probability $\gamma/n$
+for each $c\in[n]$, and make no offer with probability $1-\gamma$. An offer $(x,c)$ escapes if no
+$H_o$-neighbor offers $c$ and nobody else proposes a send to its real head, when present.
+Conditional on the offer, its escape probability $P(x,c)$ is a product over other sites of
+$1-k_z\gamma/n$, with $k_z\le2$ and $\sum k_z\le2d$. Concentrating two exclusions at one coordinate
+gives the smaller product, since $(1-u)^2\ge1-2u$. Hence $P(x,c)\ge(1-2\gamma/n)^d>e^{-3\gamma}$ for
+large $q$, uniformly. On escape, keep the site with independent probability $s/P(x,c)$. Write
+$R^*(x,c)$ for this retention \emph{before} prefix testing, and $R(x,c)$ for retention after
+applying the prefix rule to its raw offer. Let $V_{\rm rem}$ consist of the
+sites for which no $R^*(x,c)$ occurs. Thus
+\begin{equation}\label{eq:pilot}
+  \Pr(R^*(x,c))=g/n,\qquad \Pr(x\in V_{\rm rem})=1-g .
+\end{equation}
+Prefix-erased sites are permanent pilot blanks for reserve repair. Let $L_{\rm rem}(v)\subseteq[n]$
+consist of the names not retained at any ordinary neighbor of $v$. The pilot is proper and makes at
+most one real send to any head. Write $I_0^{\rm real}(w)$ for the indicator of a real pilot hit. Its probability $r_w$ is the sum of the probabilities of
+final retentions sending there. In particular $r_w\le g$ by \eqref{eq:pilot} and at most $n$
+possible incidences. On no hit use an independent private uniform at the head to add one ghost with
+probability $(\gamma-r_w)/(1-r_w)$. Write $J_w$ for the resulting Bernoulli variable of mean
+$\gamma$. The uniform random input is independent. The ghost increment is conditional on no real
+hit.
+
+\topic{Savings from a repeated neighbor color} For a nonedge $xy$ in $N_{H_o}(v)$, and a fixed $c$,
+require both sites to retain $c$ and all other sites of $N_{H_o}(v)$ to avoid proposing $c$. Given
+the two offers, no fixed anchor blocks the other. Their real mates, when present, are distinct. All
+other sites together have at most $5d$ forbidden proposal atoms for the escapes and the absence in
+$N_{H_o}(v)$, and each site has at most five. The product is at least $\exp(-6\gamma)$ for large
+$q$, by $\log(1-u)\ge-u/(1-u)$ and $d/n\le D_*$. The two private thinning coins cost at most a
+further factor $e^{-6\gamma}$ in the lower bound. Subtract the two-anchor prefix probability in
+Section~\ref{sec:local} conditional on the two \emph{offers}, which is less than
+$e^{-12\gamma}-e^{-16\gamma}$. The resulting unconditional probability is at least
+$(\gamma/n)^2e^{-16\gamma}$. For one fixed $c$ the events for different unordered pairs are disjoint
+because they specify exactly which two neighbors proposed $c$. Events for different names need only
+linearity of expectation.
+
+Let $\mathrm{Save}_j(v)$ count the witnessed names in $Q_j$. If $M_o\ge.298\epsilon_0d^2$ in
+Theorem~\ref{th:total}, its mean exceeds $.25\gamma^2\epsilon_0m_j$ for large $q$. Each witness
+saves at least one name compared to counting occurrences. The expected number of pre-prefix retained
+occurrences in $Q_j$ is exactly $g\,d_{H_o}(v)m_j/n$. Thus in the nonedge case the expected list
+size divided by $m_j$ is at least $1-gD_*+.25\gamma^2\epsilon_0$. In the degree case it is at least
+$1-g(1-.199\epsilon_0)D_*$. Both exceed $1-g+\sigma$ by a fixed positive amount. Under
+Theorem~\ref{th:seed}(a), for $q\le1.01d$, regularity gives at least $.49\epsilon d^2$ nonedges for
+large $d$. $.49/(1.01)^2>.298$ and $\epsilon_0\le\epsilon$. For $q\ge1.01d$, $g(1-D_*/1.01)>\sigma$
+suffices without any nonedges. More generally for the choice $\epsilon_0\le\min(\lambda,1)/100$ in
+Section~\ref{sec:intro} one also has $g(1-D_* /(1+\lambda))>\sigma$. Indeed, for $0<\lambda\le1$,
+$D_*-1\le2r\le 2\cdot10^{-10}\lambda$, so the left side exceeds $.004\lambda$. Larger $\lambda$ use
+the case $\lambda=1$. This proves the asserted list gain for all of Theorem~\ref{th:seed}(b).
+
+\begin{lemma}[Conditional pilot load]\label{lem:pilot} Uniformly in the specified sites, name and head,
+\begin{equation}\label{eq:decorrelation}
+\Pr(J_w=1\mid c\in L_{\rm rem}(v))=\gamma+o(1),\qquad
+ \Pr(J_w=1\mid u\in V_{\rm rem})=\gamma+o(1).
+\end{equation}
+Here the list records the colors retained after the prefix rule.\end{lemma}
+
+\begin{proof}
+
+For a fixed pilot offer, list all the raw categorical observations needed to decide its retention.
+At another site the observations concern the offered name (neighbor conflict or nontiny prefix) and
+at most one name directing a send to its specified real head. An anchor is nontiny in at most
+$\log^2q$ blocks, each having at most $Kq\log^2q$ nontiny contributors. The observation list
+therefore uses $O(q\log^4 q)$ coordinates. A retention query before the prefix rule uses a subset.
+Test coins at fixed anchors are independent uniforms with fixed thresholds.
+
+Fix $l$ distinct sites $x_i$ to offer $c$. Compare their joint query with a query for a sender
+$(y,h)$ to $w$. First suppose $y$ distinct from them, $h\ne c$, and none of their real heads equals
+$w$. Condition on all the specified offers. At each remaining coordinate the two groups query at
+most $2l$ and two atoms respectively. The sets of atoms overlap at only $O(l)$ coordinates in total.
+The two names differ. A proposal specifies at most one head. The name $c$ appears on at most one
+edge at $w$ and $h$ appears on at most one edge at each of the $l$ real heads. At a coordinate with
+disjoint atom sets of probability masses $a',b'$, the categorical observations can be coupled to
+independent copies at total variation cost at most $2a'b'$ (compare the four indicator combinations,
+retaining the conditional values of a nonempty observation). At an intersecting coordinate the cost
+is $O_l(1/n)$. Across the union of queried coordinates the cost is $O_l(\log^4q/q)$. Fixing the
+other group's anchors changes the marginal observations there by $O_l(1/n)$, since a forced atom at
+such an anchor is outside the other group's queries. Use the same private uniforms in each marginal
+coupling. This proves an absolute error $O_l(\log^4q/q)$ \emph{conditional on the forced offers},
+even for overlapping neighborhoods and correlated decisions within the $l$-tuple.
+
+To remove the conditioning, let $T$ count final $c$-retentions in $N_{H_o}(v)$. For every fixed $l$,
+\[
+ \mathbb E[{\bf1}_{\rm hit(w)}\tbinom Tl]-r_w\,\mathbb E\tbinom Tl=o(1).
+\]
+Expand the head hit as a disjoint sum over $(y,h)$ and the binomial coefficient over sets of
+anchors. The generic contribution to the error is $O_l(\log^4q/q)$ after multiplication by
+$(\gamma/n)^{l+1}$ and summation. The exceptions $h=c$, a $c$-mate equal to $w$, or $y=x_i$ account
+for $O_l(q^l)$ terms since each indicated matching equation fixes at most one choice. Distinct
+compatible offers cost $O_l(n^{-l-1})$. Incompatible ones have probability zero. A repeated
+identical offer has $h=c$ and $y=x_i$ simultaneously, hence only $O_l(q^{l-1})$ terms and cost
+$O_l(n^{-l})$. Bonferroni truncation for $T=0$ has error bounded by
+$\binom{d}{l}(\gamma/n)^l\le(2\gamma)^l/l!$, also after multiplication by the head indicator. Let
+$q$ tend to infinity for fixed $l$, then $l$ tend to infinity. This gives covariance $o(1)$ with
+$\{T=0\}$. For the event $u\in V_{\rm rem}$, expand the complementary event as the disjoint sum of $R^*(u,c')$. Apply
+the same coupling estimate summing over $c'$ and senders $(y,h)$. Among $O(q^2)$ ordered choices
+only $O(q)$ have $c'=h$, $y=u$, or $\mathrm{mate}_{c'}(u)=w$. A repeated identical offer occurs at
+most once. Their costs are $O(1/q)$ in total under the same counting rule. The ghost multiplies
+either covariance by $(1-\gamma)/(1-r_w)$. Finally $\Pr(T=0)\ge1-d\gamma/n$ and $\Pr(u\in V_{\rm
+rem})=1-g$ are bounded away from zero. This proves \eqref{eq:decorrelation}.\end{proof}
+
+\topic{The initial tests $\mathcal G_0$} Give every ordinary and early site its independent uniform
+stage in $[B]$ or $[B_E]$, respectively, independently of the pilot. Put $V_j=V_{\rm rem}\cap\{\text{ordinary stage
+}j\}$. Independently flag each real head with probability $.44$. Its capacity is $b_w=2$ if flagged
+and $b_w=1$ otherwise. For \emph{every} absent ordinary incidence $(u,c)$ attach a distinct virtual
+head with independent capacity and independent initial Bernoulli $(\gamma)$. It will provide an
+availability mask and never receive a real send. Use $T_c(u)$ for the resulting total map. It is
+injective in $u$ at a fixed $c$ and in $c$ at a fixed $u$, by properness, simplicity, and private
+virtual heads. Test the head sets
+\begin{equation}\label{eq:images}
+W_j(v)=\{T_c(v):c\in L_{\rm rem}(v)\cap Q_j\},\qquad
+ U_{j,c}(v)=\{T_c(u):u\in N_{H_o}(v)\cap V_j\}.
+\end{equation}
+For each set $W$ in \eqref{eq:images}, its number of heads of type $b'$ is $\pi_{b'}|W|+o(q)$, and
+its number of that type with $J_w=1$ is $\gamma\pi_{b'}|W|+o(q)$, where $(\pi_1,\pi_2)=(.56,.44)$.
+To see the mean statement subtract the specified multiple of the \emph{random} $|W|$ inside the
+expectation. Sum \eqref{eq:decorrelation} over the deterministic preimages, using the independent
+site stage in the second test, and the independent capacity flags in both. Virtual heads satisfy the
+same expectation identities exactly.
+
+To concentrate a sum on either random set, we expose only observations relevant to that test. Join
+ordinary sites offering the same main name on $H_o$-edges and join a proposing site to its real
+target. A real head has $O(1)$ expected attached sites and, conditional on its proposal, a site has
+$O(1)$ expected same-name neighbors. The independent indicators give a polylogarithmic degree bound
+with negligible exception. Include the nontiny prefix nodes of Section~\ref{sec:local}. This sampled
+graph determines every pilot retention and real hit in constant radius, with the escape
+probabilities and head ghost thresholds held as deterministic input labels. For the test at
+\emph{one} $v$, add a terminal per tested name, joined to sites of $N_{H_o}(v)$ actually offering
+that name and to $T_c(v)$ if needed. A neighboring site gains at most one terminal edge, and
+different terminals use different heads. A terminal sees the number and identities of actual
+proposals and can read their retentions and their fixed adjacencies. This handles both the available
+names and $\mathrm{Save}_j$. For $U_{j,c}$ connect each individual candidate $u$ to $T_c(u)$ for
+this test. These are distinct in each node class. No test graph has terminals for every center
+simultaneously. Deleting a site removes its original offer, leaving the background eligibility
+labels and fixed thinning probabilities unchanged. The concentration lemma in
+Section~\ref{sec:local} applies to all terminal sums and their centered differences as well as
+ordinary weighted site tests. It also applies to a deterministic weighted sum of bounded functions
+of $(b_w,J_w)$ or $(b_w,I^{\rm real}_0(w))$. This proves negligible tails around the respective
+means, including in a complete bipartite graph.
+
+In particular, simultaneously on $\mathcal G_0$, uniformly in all the indices,
+\begin{equation}\label{eq:credit}
+|L_{\rm rem}(v)\cap Q_j|\ge(1-g+\sigma)m_j,\qquad
+ |N_{H_o}(v)\cap V_j|\le (1-g)D_*m_j+o(q).
+\end{equation}
+The unbinned remaining-neighbor count is $(1-g)d_{H_o}(v)+o(q)$. If $a_{wj}$ counts original
+ordinary incidences at head $w$ with name in $Q_j$, its aligned remaining count is
+$(1-g)a_{wj}/B+o(q)$, by the same weighted-site proof. The $o(q)$ is also $o(m_j/B)$ at fixed $B$.
+Reserve-label destinations of a member are distinct and number at most $r_q$. The probability that
+more than $.45r_q$ are flagged is at most $\exp(-r_q/5000)$ by Hoeffding after padding. Include
+these tests in $\mathcal G_0$. The sites left blank by the pilot prefix have total weight at most
+$.001\eta|W|+o(q)$ in every deterministic site test used below. Section~\ref{sec:reserve} gives a simultaneous choice.
+
+\section{Ordinary vertices on disjoint palettes}\label{sec:ordinary}
+
+Let $X_0\sim\Ber(\gamma)$. Define deterministic rates and independent Bernoulli variables recursively by
+\begin{equation}\label{eq:benchmark}
+\begin{aligned}
+ Q_{j,l}&=\Pr(X_0+\cdots+X_j\ge l), & Q_{j,0}&=1,\\
+ p_j&=\sum_{b'=1}^2\pi_{b'}(1-Q_{j-1,b'}),&
+ u_j&=C/(Bp_j),\qquad X_j\sim\Ber(u_j).
+\end{aligned}
+\end{equation}
+For a capacity $b'$ we need $1\le l\le b'$. Capping at $b'$ leaves these
+tails unchanged. We use the exact $Q_{j,l}$ for the distribution at a head.
+The following scalar estimate bounds the stage lengths $u_j$.
+
+\begin{lemma}\label{lem:clock}
+For $1\le j\le B$, $p_j>.33$. At the end of the $B$ stages the sum of
+their rates lies in $(1.60124,1.60126)$ and the benchmark nonfull
+probability lies in $(.3411,.3412)$.
+\end{lemma}
+\begin{proof}
+For $X_0+\Pois(y)$ and an independent capacity, the nonfull probability
+and its integral from zero to $y$ are
+\[
+\begin{aligned}
+ P(y)&=e^{-y}(a_0+a_1 y), &a_0&=1-.56\gamma, &a_1&=.44(1-\gamma),\\
+ H_1(y)&=a_0+a_1-e^{-y}(a_0+a_1+a_1 y).
+\end{aligned}
+\]
+Put $z_i=\sum_{j=1}^i u_j$. Coupling a $\Ber(u)$ variable to $\Pois(u)$
+costs $u(1-e^{-u})\le u^2$ in total variation. Keep the pilot bit $X_0$
+exact and couple the subsequent bits independently. As long as
+$p_j>.33$ and $z_{j-1}<1.62$, each increment is at most $3.04/B$.
+Including the next increment, $z_j<1.63$ and $\sum_{k\le j}u_k^2<10/B$.
+Thus the nonfull probability after $j$ increments differs from $P(z_j)$
+by at most $10/B$. Since $|P'|\le1$ and $p_k u_k=C/B$, integration on
+the successive subintervals gives
+\[
+          |H_1(z_j)-Cj/B|\le 10z_j/B+\tfrac12\sum_{k\le j}u_k^2<25/B .
+\]
+Now $H_1(1.62)>C+.001$ and $P(1.63)>.33+10/B$. Both bounds persist
+through $j=B$. The values of $H_1(x)-C$ at $1.60124$ and $1.60126$
+have opposite signs and magnitudes greater than $25/B$.
+Evaluating $P$ at these two endpoints, including the $10/B$ error, gives
+the second enclosure. The alternating Taylor polynomials of degrees 27 and
+26 bound $e^{-x}$ from below and above on these intervals.
+\end{proof}
+
+The next lemma uses only the lists and their color-degrees. Once the lists
+have been frozen, no head information is exposed to the coloring procedure.
+
+\begin{lemma}[Coloring frozen lists]\label{lem:frozen}
+Suppose the site graph has maximum degree $O(q)$, the lists have common size $L=\Theta(q)$ and every
+listed name $c$ at $v$ appears in the lists of at most $L$ neighbors. There is a fixed-radius random proper partial
+assignment in which each site is vacant with probability $<.003\eta$. The
+probability of a specified entry is at most $(1+o(1))/L$, and the joint
+probability of entries specified at $l$ distinct sites is at most
+$(A/L)^l$, where $A=\log(2/\alpha)$. Its weighted
+local counts have negligible tails as in Section~\ref{sec:local}.\end{lemma}
+
+\begin{proof} Sample $h=\lceil\log^3q\rceil$ names uniformly without replacement at each site and an
+independent uniform interval among $T=\lceil16/\alpha^2\rceil$ intervals, numbered from zero. Write
+$\delta=1/T$, $J=\lfloor(1-\alpha)T\rfloor$, $d_0=\lceil(1+\alpha/8)\delta h\rceil$, $l_0=h$,
+$s_i=(1-1/l_i)^{d_0}$, $l_{i+1}=s_i l_i$. For large $q$, $d_0/(\delta h)\le1+\alpha/4$ and $l_i\ge
+h-i d_0\ge\alpha h/2>1$ through $J$. In interval $i<J$ a scheduled site with $X$ live choices
+proposes each with probability $1/\max(X,l_i)$. Erase equal proposals on an edge within the
+interval. Future sites lose all names proposed by a neighbor, including erased proposals. A future
+entry escaping deletion is also thinned with private probability $\min(1,s_i/P)$, where $P$ is its
+conditional escape probability, a product over independent simultaneous neighbor proposals. These
+rules enforce properness.
+
+Conditional on the layout at $v$ itself, each sampled name has at most $d_0$ sampled neighbors
+scheduled in each interval, except with probability $hT\exp(-\Omega_\alpha(h))$, by independent
+sampling and the color-degree hypothesis. Fix a whole layout good at $v$. On every history, $P\ge
+s_i$ there, so a live entry survives with conditional probability $s_i$. For two entries the escape
+probability from a single neighbor obeys $1-a'-b'\le(1-a')(1-b')$. Multiplying over neighbors and
+the two independent thinning coins bounds their joint conditional survival by $s_i^2$. Thus at a
+site scheduled at time $i$, $\mathbb EX=l_i$, $\mathrm{Var}(X)\le h$. Its expected shortage
+probability is at most $\sqrt h/l_i$. Conditional on the history and the proposed entry, the same-interval collision probability is
+at most $d_0/l_i\le3\delta/\alpha$. The unscheduled mass is at most $\alpha+\delta$, giving the
+asserted vacancy. Conditional on a good layout a specified sampled entry has proposal probability at
+most $(l_i/h)/l_i=1/h$. The exceptional probability is negligible even conditional on sampling that
+entry. This gives the marginal.
+
+For joint prescriptions condition on menus and times. For each required sampled entry use the
+bound $1/l_i$ on its conditional proposal probability, which holds for every layout. Integrate the latest
+required interval first, using independence within the interval. Average over the independent menus
+and times of the prescribed sites. Writing $\beta=d_0/(\delta h)$, the resulting multiplier per site
+is at most
+\[
+ \frac{1}{L}\delta\sum_{i<J}h/l_i
+ \le\frac{1}{L}\int_0^{J\delta}\frac{dt}{1-\beta t}\le A/L.
+\]
+For concentration join neighbors whose samples intersect and join sites to real heads for their
+sampled entries. Conditional on its sample, a site has expected intersection degree $O(qh^2/L)$.
+Each head has expected sampled degree $O(qh/L)$. Chernoff gives degrees at most $\log^{10}q$ in the
+fixed local neighborhood with negligible failure. Each interval uses at most a constant number of
+additional sampled-graph steps, including the computation of $P$ from live lists. Deleting the whole
+site changes only outputs in the enlarged ball. Section~\ref{sec:local} applies, including after
+adding the prefix nodes and head random inputs. This proves the lemma.\end{proof}
+
+\topic{The two-sided occupancy induction} A real head has an auxiliary load
+$I^{\mathrm{aux}}$ starting at $J_w$. Virtual heads use independent bits of rates
+\eqref{eq:benchmark} stage by stage, capped at their individual capacity. Freeze the pilot, stages
+and preceding outputs, and write $\mathcal F_{j-1}$ for this history. At a site in $V_j$ allow $c\in L_{\rm rem}(v)\cap Q_j$ if
+$I^{\mathrm{aux}}(T_c(v))<b_{T_c(v)}$. Earlier ordinary bins are disjoint. Use the first
+\begin{equation}\label{eq:list}
+L_j=\lfloor(p_j-\sigma/4)(1-g+\sigma)m_j\rfloor
+\end{equation}
+such names in a fixed order. We show that these entries exist and that their color-degrees meet Lemma~\ref{lem:frozen}.
+
+For every $W$ in \eqref{eq:images}, let $n_{b'}(W)$ count its type $b'$ heads and $N_{j,l}^{b'}(W)$
+count those with auxiliary load at least $l$. Put $N_{j,0}^{b'}=n_{b'}$. Maintain
+\begin{equation}\label{eq:tails}
+|N_{j,l}^{b'}-n_{b'}Q_{j,l}|\le j v_0 n_{b'}+o(q),\qquad
+ v_0=h_*^2/B^2.
+\end{equation}
+The initial case is Section~\ref{sec:pilot}. The number nonfull in either set is therefore $p_j|W|$
+with absolute error at most $(j-1)v_0|W|+o(q)$. Individual sets in \eqref{eq:images} have size at
+most $(D_*+o(1))m_j$ when used for bin $j$. Since $h_*^2/B\le\min(\sigma,\eta)/10^8$,
+\eqref{eq:credit} supplies \eqref{eq:list} from $W_j(v)$. The number of neighbors allowing any given
+color is bounded by the nonfull count on $U_{j,c}(v)$, even upon ignoring the color's presence in
+their pilot lists. Thus it is at most $p_j(1-g)D_*m_j+.001\sigma m_j+o(q)$. The identity
+\[
+ (p_j-\sigma/4)(1-g+\sigma)-p_j(1-g)
+       =\sigma[p_j-(1-g+\sigma)/4]
+\]
+and $p_j>.33$, $(D_*-1)/\sigma<.001$ give color-degree $\le(1-.05\sigma)L_j$ for large $q$. The
+strict inequalities absorb rounding. This upper bound uses a fixed matching image, even if all
+neighboring pilot lists coincide. Also $L_j>.32m_j$, and $A/L_j\le h_*/m_j$, since
+$\zeta\log(2/\alpha)<.006$ (maximize at $10^{-4}$) and $h_*\ge(.05-\zeta)/\zeta$.
+
+Apply Lemma~\ref{lem:frozen}. For an unsaturated real head let $A_w$ be its provisional count of
+actual senders, before overflow or prefix erasure. From the aligned count in Section~\ref{sec:pilot}
+and the marginal bound,
+\[
+ q_j(w):=\Pr(A_w\ge1\mid\mathcal F_{j-1})
+ \le\frac{(1+o(1))[(1-g)a_{wj}/B+o(q)]}{L_j}\le u_j.
+\]
+For the last inequality use $a_{wj}\le m_j$, the displayed identity and the strict margin $C-1$.
+The two-entry estimate gives $\Pr(A_w\ge2\mid\mathcal F_{j-1})\le v_0$ for all large $q$ (at most
+$(1+o(1))m_j/B$ possible incidences, and unordered pairs suffice). If no hit, add a ghost with the
+fresh private probability $(u_j-q_j(w))/(1-q_j(w))$. Increment by $A_w$ plus this ghost, capped at
+$b_w$. At a saturated head keep the old load. The number $q_j(w)$ is computed from the
+\emph{unconditioned fresh random inputs} with the fixed stage input, within the local algorithm's
+deterministic radius. It is a fixed label in the conditional concentration argument.
+
+Put $M_{j,l}^{b'}=(1-u_j)N_{j-1,l}^{b'}+u_jN_{j-1,l-1}^{b'}$. Then
+\begin{equation}\label{eq:recurrence}
+ M_{j,l}^{b'}\ \le\ \mathbb E(N_{j,l}^{b'}\mid\mathcal F_{j-1})
+      \ \le\ M_{j,l}^{b'}+v_0n_{b'} .
+\end{equation}
+Indeed a head at $l-1$ crosses precisely when there is a provisional hit or a ghost, an event of probability $u_j$. A head below
+$l-1$ can cross only on a multiple hit. Virtual heads satisfy the exact one-bit recurrence.
+Concentration follows from Section~\ref{sec:local} on the sampled graph with head nodes and their
+private random inputs. The ghost decision reads just its provisional arrivals. Choosing the local
+tests within $q/\log q$ of their means gives \eqref{eq:tails} by the convex recurrence
+\eqref{eq:benchmark}, accumulating only $o(q)$ for fixed $B$. This closes the induction.
+
+For the real assignment erase every site at an actual overflow, and erase the marked light
+contributors of Section~\ref{sec:local} in this bin. Test overflow against the auxiliary previous
+load plus all current provisional arrivals. At a missing incidence use only the virtual availability
+mask. All actual retained increments then maintain $I^{\rm real}\le I^{\mathrm{aux}}\le b_w$ by
+induction. There is no physical send at a virtual head. For an error at a specified ordinary site
+due to overflow, sum over at most $m_j$ choices and $(1+o(1))m_j/B$ competing incidences at its
+target using the two-entry bound. This costs at most $2h_*^2/B<.003\eta$. Weighted losses,
+including prefix marks, concentrate on the sampled graph. Over all bins their conditional
+probabilities are charged just to $W\cap V_j$ and these masses sum to at most $|W|$.
+
+\section{Forbidden colors and sends at a block}\label{sec:traffic}
+
+The last rows of a block will receive distinct colors. A color already used at several outside sites
+can forbid many entries in its column. To bound the number of such columns we count pairs of
+contributors of the same color. For each block put $D_i^{\rm prod}=\sum_{x\ne
+y}x_i(x)x_i(y){\bf1}_{f(x)=f(y)\in[n]}$, with the indicator requiring both sites colored. The sum
+runs over ordered pairs. We first record two bounds on the weights available in an ordinary stage.
+For a large cut $C_i\ge\kappa$, the total site weight $X_{ij}$ of ordinary sites assigned stage $j$,
+even before removing pilot sites, is $\le1.01D_* C_i m_j$ with negligible failure. It is a sum of
+independent bounded variables of mean $\le C_iq/B$. Use the same upper bound with $K$ in place of
+$C_i$ at small cuts. The pilot mass of raw offers with names in $Q_j$ obeys the same bounds by
+independence with mean $\le\gamma C_iq m_j/n$. In both cases a fixed positive linear allowance in
+$q$ gives an exponential upper tail by Bernstein. Impose these layout tests.
+
+\begin{itemize}\item Pilot against pilot costs at most $\gamma^2(C_iq)^2/n$ in mean by independent
+raw offers, and hence at most $C_i^2q+o(q)$ after concentration.
+\item In ordinary stage $j$ the two-prescription bound gives conditional mean at most
+$h_*^2X_{ij}^2/m_j$. Summing uses $\sum_jX_{ij}\le C_iq$ and gives $\le1.02h_*^2 C_i^2q$. Different
+ordinary stages use disjoint names.
+\item For the pilot against ordinary $j$, let $P_{ic}$ be the frozen pilot mass of name $c$. The
+ordered cross mean is at most $2h_*X_{ij}\sum_{c\in Q_j}P_{ic}/m_j$. The two layout bounds and $\sum
+m_j=n$ give a total $\le 3h_* C_i^2q$.
+\item For early stage $t$, let $X_t$ be its weight at the block. In Section~\ref{sec:early} each
+site has an independent uniform conditional raw choice on a list of size $L_{\min}\ge .59998q$. A
+collision-free subset and erasures can only decrease products. The ordered mean against all
+previously colored sites is at most $2X_t C_i q/L_{\min}$, summing their frozen per-color masses.
+Two different current sites choose the same name with probability $\le1/L_{\min}$ by independence.
+This contributes at most $X_t^2/L_{\min}$. Summing gives less than $7C_i^2q$ for early against
+earlier ordinary, pilot, and early sites together, including within-stage pairs.\end{itemize}
+
+For the tails, the prospective weight at any large-cut column in the pilot, in a single ordinary
+sampled menu stage, or among a single early stage's draws has mean $O(\max(h,1))$. This follows
+respectively from the raw marginal, from $hX_{ij}/L_j$ and from $C_iq/L_{\min}$. In each fixed stage
+the prospective indicators are independent over sites, with weights at most one. Their weight
+exceeds $\log^{10}q$ only negligibly. Include the tests for all columns being used. This bounds all
+previous column masses by a fixed multiple of $\log^{10}q$. For a product within the current stage,
+changing choices of total weight $P$ changes the sum of squares by $O(P\,\mathrm{polylog}\,q)$ and
+the diagonal subtraction by $O(P)$. This holds also for a deleted site on the same prospective
+event, since the sampled menus of the other sites stay fixed. For independent early raw choices
+deletion only drops the site. For a cross product use the maximum frozen column weight. The deletion
+proof of Section~\ref{sec:local} now gives negligible failure at error $q/\log q$ per stage, even
+with quadratically many small contributors. For the pilot and early stages it is enough to test the
+indicated raw products. Summing all estimates gives $D_i^{\rm prod}\le J C_i^2q+o(q)$, where one may
+take
+\begin{equation}\label{eq:pairs}
+J=1.02h_*^2+3h_*+9.
+\end{equation}
+
+A main name forbidding more than $Fq$ late rows has contributor mass $>F$. At total mass $F$, with
+each summand at most $U_*$, the sum of squares is at most $U_*^2+(F-U_*)^2$ since $U_*<F<2U_*$.
+Reducing masses to $F$ only decreases ordered products. Such a column costs at least
+$g_F=2U_*(F-U_*)$ in \eqref{eq:pairs}. If the unfinished weight is at most $\eta C_iq+o(q)$, the
+number of bad reserve columns is at most this weight divided by $F$, irrespective of the repair
+choices. The number of bad names is at most the number of empty rows if
+\[
+      J<(1-\eta/F)g_F/K.
+\]
+After multiplication by $\zeta^2$ the left side is below $.00257$ and the right side exceeds
+$.8999$. The $o(q)$ can be absorbed uniformly since $C_i\ge\kappa>0$. At small cuts a main column
+receives at most one heavy contributor by the site clique, and total light mass at most $3(.006)$ by
+the separate prefixes. Hence it has mass at most $U_*+.018<F$.
+
+For cut traffic let $E_{ij}$ count potential ordinary site incidences into $D_i$ with name in $Q_j$
+and tail assigned to $j$, ignoring the pilot. Given the fixed partition, its expectation is the
+number of such incidences before layout divided by $B$. The independent site weights are at most
+$m_j$, with sum of squared weights $O(q^3)$ by the cut bound. Bernstein at $q^2/\log q$ gives a
+negligible tail. After division by $m_j$ and summation,
+$\sum_j E_{ij}/m_j\le D_*Kq+o(q)$. For the pilot take $\lambda_0=\gamma|\partial D_i|/n$, for
+ordinary $j$ take $\lambda_j=h_*E_{ij}/m_j$. Early main colors make no send by \eqref{eq:zerosend},
+so their contribution is zero.
+
+In each case the provisional number $Y$ of sends, given a suitable stage input, satisfies
+$\log\mathbb E\exp(Y/4)\le(e^{1/2}-1)\lambda/2\le\lambda/3$. Indeed a site contributes $j=0,1,2$
+incidences. Expand its exponential as one plus a sum over its mutually exclusive entries, use the
+joint bounds across sites and $e^{j/4}-1\le j(e^{1/2}-1)/2$. The pilot uses raw independent
+proposals. Test $Y\le4\lambda/3+\zeta q/[4(1+B+B_E)]$. The conditional failure is $\le e^{-\zeta
+q/[16(1+B+B_E)]}$. Formula \eqref{eq:params} gives
+\[
+ \tfrac43 K(\gamma D_*+D_* h_*)+\zeta/4<\zeta/2.
+\]
+Thus the main sends into each block are at most $(2K+\zeta/2)q$ for large $q$, with slack. This
+count concerns incoming incidences, including those with a tail in a different block.
+
+\section{Early rows with no outgoing sends}\label{sec:early}
+
+We now color the early rows for Theorem~\ref{th:total}. From this point only real loads matter.
+Write $E_t$ for the early sites assigned to stage $t\in[B_E]$, and process these sets in order. At
+each site of the current stage
+discard all main names on exterior edges at either member, and all names already taken by colored
+$H$-neighbors. At most $2t_e q+D_e q$ names are excluded. Writing $L_t(x)$ for the resulting list at
+an early site $x$ in stage $t$, every history gives
+\begin{equation}\label{eq:zerosend}
+|L_t(x)|\ge n-2t_eq-D_e q>.59998q.
+\end{equation}
+Choose independently and uniformly in the actual remaining list. Erase both parties to a same-stage
+adjacency collision. The layout has at most $D_e q/B_E+o(q)$ same-stage neighbors at each early site,
+by an independent binomial tail (test all stages in advance). Given a particular offer its collision
+probability is $\le(D_e/.59998+o(1))/B_E<.0004\eta$. The real incoming count from early main colors
+is zero. Block clique edges and heavy contributor clique edges are included when testing properness.
+
+Implement the uniform choice using an independent ordered uniform $h_*$-subset of $[n]$ at each
+early site, with random inputs initially \emph{unrevealed}. Use the first list member found, or an
+independent uniform list member on failure. Symmetry among the available entries gives exactly the
+uniform raw law, and the failure probability conditional on the past is at most
+$(1-.59998)^{h_*}<2^{-h_*}<.001\eta$. Mark failures for reserve. Independently of when a site acts,
+compute the nontiny prefix of Section~\ref{sec:local} on all early menus, at all blocks and names,
+in the \emph{single increasing weight order}. Mark a site if any entry of its menu fails that
+prefix. For a single site this costs $<.001\eta$, and the weighted count of such marks obeys
+Section~\ref{sec:local}. The global tiny tests use $\mu=h_*Kq/n$. Keep all tentative proper choices
+in the auxiliary coloring seen by later early stages until the last stage. Then erase every marked
+site. This makes each current menu fresh for conditional choice estimates. Every surviving name
+belongs to the site's own prospective menu and satisfies the global prefix. Every chronological
+prefix of the final retained assignments consequently obeys the same $.006$ budget. Restarting the
+budget at each mini-stage, or conditioning the fresh uniform law on the future static marks, would
+give a different calculation. The static tests and all conditional tests are imposed together as in
+Section~\ref{sec:reserve}.
+
+Conditional fallback counts concentrate as sums of independent current-site indicators. For
+collisions use the sampled graph joining adjacent sites with equal raw choices. Conditional on a
+site's choice, its expected degree is bounded by $D_e q/(.59998q)$. Chernoff gives the degree
+hypothesis of Section~\ref{sec:local}, and erasure is a radius-one operation. A fixed $W$ is charged
+stage losses on $W\cap E_t$ only. Decisions about a pair are joint decisions on its one chosen name.
+
+Combining Sections~\ref{sec:pilot} and~\ref{sec:ordinary} with this construction, a deterministic
+site test of mass $|W|$ contains at most $\eta|W|+o(q)$ unfinished mass. Indeed the pilot has cost
+$<.001\eta$ on its deterministic support. Ordinary stages charge at most $(.003+.003+.001)\eta$
+times their assigned masses for vacancy, overflow and prefix. Early stages charge at most
+$(.0004+.001)\eta$ times their assigned masses for collisions and menu failures, and static marks
+cost $.001\eta$ on the early support. These bounds sum to less than $\eta$ even allowing overlap.
+Thus every site has at most $\eta q+o(q)$ unfinished neighbors, every head has at most $\eta
+r_q+o(q)$ unfinished reserve-labeled incidences (the total eligible incidence weight at a head is
+at most $r_q$), and unfinished block weight is at most $\eta C_iq+o(q)$. All probability estimates
+so far concern the original independent inputs. Real loads everywhere are at most their random
+capacities. For Theorem~\ref{th:seed} we need only the ordinary tests.
+
+\section{Simultaneous choices and the reserve}\label{sec:reserve}
+
+We impose the estimates simultaneously with the symmetric Lov\'{a}sz local lemma. Its dependency
+bound must be independent of the order of $G$. Use original vertices, separate site and head nodes,
+virtual heads, block centers and block-name nodes. Include original and site adjacencies,
+site--member, site--possible-head, center--member, center--block-name edges, and incidences from a
+block-name node to every possible outside contributing site. A block has $O(q^2)$ contributing
+sites. A site touches at most $2d$ different blocks and at most $q$ names per block. The maximum
+degree is at most $100q^3$ for large $q$. Read an indexed terminal test of Section~\ref{sec:pilot}
+at its center. Artificial matching edges for its concentration proof can each be read through the
+underlying member and head in a bounded number of deterministic steps. Probabilities such as
+$P(x,c)$ and the degree thresholds are fixed background data. The frozen-input function $q_j(w)$
+requires the local input out to the radius of the frozen coloring algorithm. It does not query any
+realized random input outside that radius.
+
+Give each site and head independent random inputs for all its choices, bundling the within-site
+bits. A frozen interval reads at most a bounded number of site or head steps. $100(T+10)$
+deterministic steps suffice for a whole stage, including a frozen probability computation, row
+truncations, prefix queries and cut tests. The pilot and the static early-menu tests have smaller radii. Compose
+these radii, taking
+\begin{equation}\label{eq:radius}
+{\cal R}=100(T+10)(B+B_E+5),\qquad
+ D_{\rm dep}=q^{12}(100q^3)^{2{\cal R}+2}.
+\end{equation}
+There are fewer than $q^{12}$ primitive tests per center for sufficiently large $q$. In detail,
+\eqref{eq:images} has $O(Bq)$ indexed sets per ordinary center, $O(B)$ observation times and two
+capacity levels/types. A block uses $O((1+B+B_E)q)$ column tests and $O(1+B+B_E)$ aggregate tests.
+The reserve-layout and site-weight tests use at most $O((B+B_E)q^2)$ indices per center.
+Sample-degree exceptions used in proving a marginal tail are internal to that estimate. Centers at
+distance more than $2{\cal R}$ have disjoint determining random inputs.
+
+One interval updates a site from its own state and the scheduled neighbors' states and random
+inputs. Conflict detection adds one step, the evaluation of a head hit adds at most two, and an
+attached block-name prefix adds two. Reading a block statistic goes through the center and its
+members or its block-name nodes. These costs fit the per-stage bound even when the fresh stage law
+is integrated to compute a head's ghost threshold.
+
+For a stage bad event require its local, past-measurable input hypotheses and the failure of its
+tested estimate. For instance the two deviations in \eqref{eq:recurrence} use the actual past counts
+and the frozen-list tests use the current allowed entries. If a prerequisite for a procedure fails,
+define it locally there by a default (blank for insufficient lists, clip a ghost probability to
+$[0,1]$). Require all premises used in the test's dependency neighborhood. They have the
+previous-stage supports counted in \eqref{eq:radius}. Conditional on those past random inputs the
+displayed tails are uniform. Averaging proves a negligible unconditional probability for each such
+event. Use unconditional bad events for pilot/layout tests and static early prefixes. Those
+prospective menus need never be exposed to an earlier stage. For large $q$, $\mathrm e\,p_{\rm
+fail}(D_{\rm dep}+1)<1$. The symmetric local lemma gives a joint avoidance. Induction in
+chronological order establishes all premises globally on that outcome. No marginal under local-lemma
+conditioning is used, and arbitrarily many components do not increase the required degree threshold.
+
+\topic{Extending on the reserve palette} Put $M=25$. Fix the resulting main assignment. A head
+already at real load two may receive no reserve send, and every other head may receive at most one.
+A trial member has at most $.45r_q$ reserve names leading to real-full heads, by the initial flags.
+Two members of a pair cannot reach the same head using a common name. For small cuts use dyadic
+classes $s_j/2<x_i(v)\le s_j=b2^{-j}$. If $n_j$ is the fixed number of unfinished sites in that
+class at the block, allow at most
+\[
+                  k_j=\lfloor5000n_j/r_q\rfloor+5+j
+\]
+of them per reserve name. Impose also an upper bound $\zeta q/2$ on reserve sends into each block.
+All constraints, including properness on unfinished sites, are hereditary under deletion. Reserve
+names are disjoint from all main names.
+
+For $X$ a subset of unfinished sites let $Z(X)$ count assignments with these restrictions. We prove
+$Z(X)\ge (r_q/M)Z(X-v)$ for every $v\in X$. The empty assignment starts the induction. In a uniform
+valid assignment on $X-v$, the probability of any $j$ compatible prescribed entries is at most
+$(M/r_q)^j$ by deleting those entries and applying the lower ratios already proved on smaller sets.
+Add a uniform independent trial at $v$. The fraction lost to neighbors is at most $\eta/r+o(1)$. At
+most two members cost $2(.45)$ for saturated destinations. At each otherwise eligible destination
+the number of possible prior reserve senders is at most $\eta r_q+o(q)$. Each required named entry
+costs $M/r_q$. Summed over at most two trial destinations this costs $2M\eta+o(1)$.
+
+At a small-cut capacity touched by the trial, failure requires $k_j$ previous entries at its name.
+For a fixed trial name, its probability is at most $\binom{n_j}{k_j}(M/r_q)^{k_j}\le(M{\rm e}/5000)^{k_j}$, with
+zero cost for $k_j>n_j$. Since $M{\rm e}/5000<1/2$ and $x_i(v)>b2^{-j-1}$, summing over blocks costs
+at most $2(M{\rm e}/5000)^5/b$ by \eqref{eq:weights}. For the block send quota expand the
+exponential over prescribed entries as in Section~\ref{sec:traffic} using $(M/r_q)^j$. The candidate
+incidence count into the block is at most $|D_i|(\eta r_q+o(q))$, by the unfinished test at each
+head. Including the independent trial obeys the same joint bound. At parameter $1/4$ the log moment
+is at most $(e^{1/2}-1)M(\eta+o(1))|D_i|/2$. Since $1.01M\eta<\zeta/8$, exceeding $\zeta q/2$ costs
+$\exp(-\Omega_\zeta(q))$. Only polynomially many blocks can newly fail through a given site. The
+total probability of a new quota violation is $o(1)$. Thus
+\[
+ 1-1/M-\eta/r-2(.45)-2M\eta-2(M{\rm e}/5000)^5/b>.058.
+\]
+Thus a uniform trial succeeds with probability at least $1/M$. Multiplying by
+$r_q Z(X-v)$ gives the claimed ratio and hence a coloring of all unfinished sites.
+For Theorem~\ref{th:seed} this finishes the proof. Every head of load two
+receives no reserve send, and every other head receives at most one.
+For Theorem~\ref{th:total} the same assignment must also leave room in each block.
+
+The reserve-sum estimate uses $s_j<2x_i(v)$ within each class. For a small cut the fixed unfinished
+weight is at most $\eta C_iq+o(q)$. Hence $\sum_j s_j n_j/r_q\le2\rho$ for $\rho=1.02\eta\kappa/r$
+and large $q$, uniformly even at the smallest cuts. Moreover $\sum_j(5+j)s_j=12b$. Every reserve
+column, including its possible heavy site, has mass at most $U_*+10000\rho+12b<.903<F$.
+Large cuts were paid for in \eqref{eq:pairs}. Incoming exterior conflicts from sites at each block
+number at most $(2K+\zeta)q$ by the two cut budgets.
+
+\section{Permuting the late rows and coloring the cores}\label{sec:dense}
+
+\topic{A permutation of the remaining rows} In each block remove all early rows and their distinct
+names. Remove each remaining bad name (site exclusions at more than $Fq$ late rows) together with a
+distinct empty row, by Sections~\ref{sec:traffic} and~\ref{sec:reserve}. There are at most $Kq/F$
+such names in a block by total contributor mass. The surviving board is square of order
+$q_i\ge(1-\nu-K/F)q\ge q/H_0$, $H_0=1.001$. Forbid all site-excluded cells and also all cells whose
+occupied late row would take an incident exterior seed name. Let $f_t,f_c$ denote forbidden counts
+at a row or block-column, and $e_t$ the interblock late degree of a row on these boards. With
+$K'=7\epsilon_0$,
+\begin{equation}\label{eq:board}
+\begin{aligned}
+ e_t&\le\zeta q, & f_t&\le2\zeta q-e_t, & f_c&\le(F+K')q<.926q,\\
+ \sum_t e_t&\le\epsilon_0q^2, &
+ \sum_t f_t&=\sum_c f_c\le2K'q^2 .
+\end{aligned}
+\end{equation}
+Every original row exclusion costs a cut incidence to a site. The $e_t$ late neighbors cost none of
+these. The new exclusions cost at most the row exterior degree or, in a column, the old exterior
+color count, bounded by $Kq^2/d+2<K'q$. Empty rows have zero degree. Summing uses the total cut and
+the interblock cut bound of Section~\ref{sec:blocks}.
+
+Choose independent uniform permutations on the surviving boards. Bad elementary events prescribe a
+forbidden cell or prescribe equality at a specific name on the ends of an interblock late edge. The
+resources of an event are its prescribed rows and block-columns. If for every resource $j$ factors
+$A_j\ge1$ satisfy
+\begin{equation}\label{eq:resources}
+\sum_{E\ni j}\Pr(E)\prod_{i\in{\cal R}(E)-\{j\}}A_i
+                       \le 1-1/A_j,
+\end{equation}
+there is a joint avoidance. Force the images of an event by swapping permutation images. This gives
+the uniform conditional law (one fixed image per affected permutation here) and preserves every
+previously true event disjoint in resources. Thus $\Pr(E,\mathrm{avoid}\ {\cal
+D})\le\Pr(E)\Pr(\mathrm{avoid}\ {\cal D})$ for any family disjoint in resources from $E$. Induct on
+a family $\mathcal T$ to prove $p(\mathcal T)\ge p(\mathcal V)/A_j$, where $p$ denotes avoidance and
+$\mathcal V$ removes the events using $j$. If anything was removed, $\mathcal V$ is smaller. For
+each removed $E$, remove also from $\mathcal V$ the cliques at its other resources. The
+disjoint-events bound and induction give $\Pr(E,\mathrm{avoid}\ \mathcal V)\le\Pr(E)p(\mathcal
+V)\prod_{i\ne j,\ i\in{\cal R}(E)} A_i$. Subtract and apply \eqref{eq:resources}. This proves
+positivity by induction. An empty resource clique gives the ratio immediately.
+
+For $R=1.2$ and $Q=25$ define the row and column factors by
+\[
+\begin{aligned}
+ G&=R^2Q\epsilon_0H_0^2,\quad B_0=(1-G)^{-1},\quad
+ D_0=2K'B_0QH_0R,\\
+ s_0&=RH_0^2[B_0^2+(Q+B_0)D_0],\qquad S_0=R(s_0\epsilon_0+2H_0QK'),\\
+ 1-1/R_t&=s_0 e_t/q+H_0\min(Q f_t/q,\ B_0 f_t/q+D_0),\\
+ 1-1/Q_c&=G+H_0\min(R f_c/q,\ f_c/q+S_0).
+\end{aligned}
+\]
+The row right side is bounded by $\zeta[H_0B_0+\max(H_0 B_0,s_0)]+H_0D_0<.00023$. The column right
+side is at most $G+H_0\min(.926R,.926+S_0)<.927$. These upper bounds are smaller than $1-1/R$ and $1-1/Q$, respectively. Thus $1\le R_t\le
+R$ and $B_0\le Q_c\le Q$. Summing the row identity multiplied by $R_t$ gives $\sum_t(R_t-1)\le
+S_0q$. The column identity gives $Q_c-B_0\le B_0QH_0R f_c/q$ and $\sum_c(Q_c-B_0)\le D_0q$. These
+maxima and sums pay the two alternative cell charges in each minimum since a cell has probability at
+most $H_0/q$. On an edge incident to row $t$, pad missing column factors in either block by $B_0$.
+The sum of products of opposite column factors is at most $q[B_0^2+(Q+B_0)D_0]$ by expanding around
+$B_0$ and applying the sum bounds. The other row costs at most $R$. Equality-event probabilities are
+at most $H_0^2/q^2$, giving charge $s_0/q$ per edge at the fixed row. At a fixed column there are at
+most $\epsilon_0q^2$ equality events, each with other factors at most $R^2Q$. This pays $G$ and
+proves \eqref{eq:resources}. The resulting vertex coloring is proper everywhere with zero outgoing
+exterior sends from late rows. Distinct rows of a block have different names. The two members of one
+row are nonadjacent.
+
+\topic{Recoloring the conflict pseudoforest}\label{part:conflicts} Direct each conflicting exterior
+seed edge from the endpoint using its name. Properness prevents two directions. Each vertex has
+outdegree at most one and indegree at most two. Each nontrivial component is a tree or unicyclic by
+the edge count. Its maximum degree is at most three. In the general case three fresh names suffice.
+Start at a root in a tree. In a unicyclic component, properly color the cycle with up to three names
+and extend down its trees. In Class~1 use two fresh names and the globally unused seed name $d+1$.
+Every vertex colored $d+1$ has outdegree zero. A tree of conflicts has exactly one sink since its
+outdegrees sum to its order minus one. Root there and use just the two fresh names on its at most
+two edges. At every other vertex the third name is available, subject to the already colored
+incident edges. A unicyclic component has no sink. The cycle construction applies. A name used in
+this cleanup was absent on all unaltered exterior edges. This proves the corollary to
+Theorem~\ref{th:seed} and supplies the cleaned exterior for Theorem~\ref{th:total}. For the missing
+seed color $d+1$ the ordinary stages used only private virtual heads.
+
+There are $Q_0=d+p+1$ total names, with $p=3$ in the general construction and $p=2$ in Class~1.
+Delete at every block vertex its own name and its distinct cleaned exterior incident names. The
+resulting prelist has exactly $d_{D_i}(v)+p$ names by regularity. An old seed color is missing from
+at most $Kq^2/d+4$ vertices because at most two share a vertex name in a block. At a block, each
+conflict edge recolored with a given cleanup color is either an incoming send or a send from an
+early member. Thus its column omits at most $(2K+\zeta)q+.051\zeta q$ rows through conflict edges,
+and at most two further rows through vertex names when the color is $d+1$. Consequently each column
+initially
+omits at most $2\zeta d$ rows. This uses the member count proportional to $\zeta$ even when the
+loose $\nu$ exceeds $\zeta$.
+
+The following ordinary palette theorem gives the target for the remaining
+two adjustments. A weak vertex can violate the row omission bound.
+After its incident edges have been colored, parity is the only remaining
+divisibility condition.
+
+\Needspace{12\baselineskip}\begin{palette}[Ordinary case, {\cite[Theorem~2.3]{overfull},
+\cite[Theorem~1.2]{linear}}]
+Given $\beta>0$ and an odd integer $\ell\ge3$, there are a tolerance
+$\eta_{\mathrm p}>0$ and an integer $m_0$ with the following property.
+Let $C'$ be a finite simple graph of order $m\ge m_0$, let $Q$ be a finite
+nonempty set of colors, and prescribe $P_v\subseteq Q$ at every vertex.
+Assume the following conditions.
+\begin{itemize}
+\item Every ordered pair $u,v$, including $u=v$, is joined by at least
+$\beta m^{\ell-1}$ distinct walks of length $\ell$.
+\item Every vertex requests $|P_v|=d_{C'}(v)$ colors and
+$|Q\setminus P_v|\le\eta_{\mathrm p}m$.
+\item Each color occurs in an even number of the sets $P_v$ and is
+absent from at most $\eta_{\mathrm p}m$ of them.
+\end{itemize}
+Then $C'$ has a proper edge coloring with incident color set $P_v$ at
+each $v$.
+\end{palette}
+
+\topic{Peeling the low-degree vertices} Let $W=\{v\in D_i:d_{D_i}(v)<(1-\zeta)d\}$, $w=|W|$. Every
+such vertex contributes more than $\zeta d$ to the cut, so $w\le Kq^2/(\zeta d)<.051\zeta d$.
+Process $W$ in arbitrary order. At current center $u$ with previous centers $P'$, put
+$S'=N_{D_i}(u)\setminus P'$, $l=|S'|\ge(a-c_0)d-w$. The center has exactly $l+p$ remaining colors.
+Each neighbor in $S'$ forbids at most $(1-a+c_0)d+1+w$ of them, counting exterior edges, vertex name
+and earlier edges to centers. Each color is forbidden at no more than $2\zeta d+w$ candidate neighbors
+because each previous center used it at most once. At each candidate neighbor the number of allowed colors exceeds this last
+column bound by at least
+\[
+               (2a-1-2c_0-2\zeta)d-3w+p-1>.79d.
+\]
+A nonempty subset of neighbors of size at most the column bound sees enough names already at one
+vertex. A larger subset sees every name. Hall's theorem colors all $uS'$ edges distinctly at $u$ and
+legally at their other ends. An edge joining two weak vertices is processed only at its earlier end.
+
+Delete these centers and let $m$ be the remaining block order and write $C$ for the graph induced by its remaining vertices, of degrees $d_C(v)$. Now
+$.99d\le m\le1.01d$, and $\delta_C\ge(1-\zeta)d-w\ge(1-2\zeta)d>.98m$. A remaining row has
+$d_C(v)+p$ names and hence $d+1-d_C(v)$ omissions. Each column omits at most $2\zeta d+w$ remaining
+vertices. Both bounds are $\le4\zeta m$. Each ordered pair $u,v$, including equal ends, has at least
+$\delta_C(2\delta_C-m)>.2m^2$ walks of length three. To count them, choose a neighbor $x$ of $u$,
+then a common neighbor of $x$ and $v$.
+
+\topic{Trimming the prelists to even support} If $O$ is the set of colors with odd prelist support,
+$|O|\equiv pm\bmod 2$ since total prelist size is $2e(C)+pm$. Also $|O|\le Q_0\le pm$, including at
+$p=2$. Allocate one deletion to each odd color and spread the remaining $(pm-|O|)/2$ pairs of
+deletions as evenly as possible over all $Q_0$ colors. No multiplicity exceeds $1+2\lceil
+pm/(2Q_0)\rceil\le7$. Split these slots arbitrarily into $p$ batches of $m$. In each batch match
+slots to distinct rows, excluding absent or previously deleted names. A row excludes at most
+$7(4\zeta m+p)$ slots and a slot at most $4\zeta m+7$ rows, since earlier deletions of that name
+number at most seven in total. These bounds sum to at most $32\zeta m+35\le m$. The two-size Hall
+argument just used gives the matching. The resulting palettes have exact core degrees, even column
+support, and at most $4\zeta m+7\le5\zeta m\le\eta_{\mathrm p}m$ omissions in every row and column.
+
+Apply the ordinary palette theorem with $(\beta,\ell)=(1/5,3)$, $C'$ the remaining core,
+and $Q$ the $Q_0$ total colors. Its order exceeds $m_0$, the three-walk
+count holds also at repeated endpoints, and the trimming supplies degree,
+parity, and omission bounds. Edges in different cores may be colored
+independently. Their palettes already exclude the vertex colors and all
+incident colors used on earlier edges. Restriction to the original copy
+of $G$ proves Theorem~\ref{th:total} with $Q_0=d+4$ in Class~2 and
+$Q_0=d+3$ in Class~1.\nobreak\hspace*{\fill}$\square$
+
+\section*{Finite checks}
+The companion program uses integer and rational arithmetic. Table~\ref{tab:finite}
+lists some of the strict margins on which the argument depends.
+Writing $K/\zeta^2=.05+.04\zeta^2$ (from \eqref{eq:params}) gives
+monotone majorants at $\zeta=10^{-4}$. For example the normalized prefix
+loss is bounded by a constant times $\zeta^{25}$, and
+$\zeta\log(2/\alpha)$ is increasing on this interval. The list and
+degree comparisons use $1/d\le\epsilon_0/1000$. To enclose the clock
+the program bounds exponentials by consecutive Taylor polynomials and
+rounds interval endpoints outward to multiples of $10^{-12}$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite bounds used in the construction. The terminal probabilities
+refer to the independent Bernoulli benchmark.}\label{tab:finite}
+\smallskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Certified bound & Use\\
+\midrule
+Early members in a block & $<.051\zeta q$ & Exterior color omissions\\
+Ordinary nonfull probability & $>.33$ throughout & Frozen list sizes\\
+Sum of ordinary rates & $(1.60124,1.60126)$ & Terminal clock\\
+Terminal nonfull probability & $(.3411,.3412)$ & Benchmark occupancy\\
+Early list size & $>.59998q$ & Zero outgoing sends\\
+Extension margin beyond $1/25$ & $>.058$ & Reserve counting\\
+Weak vertices in a block & $<.051\zeta d$ & Greedy stars and parity\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On a three-leaf star with four main colors, the program enumerates all
+$5^4$ raw pilot states. It computes the retention polynomials in
+$e^{-3\gamma}$ and checks the two conditional load estimates on that
+example, each within $.003$ of $\gamma$. Other finite checks cover
+a two-arrival occupancy update, a fixed-color deletion on twins, all
+ordered two-entry menus on five names, and a single prefix used in
+three chronological stages. A triangle with a pendant edge tests
+regularization in Class~1. A tree and an odd unicyclic component test
+reuse of the omitted color. The general conditional limits, concentration,
+local-lemma applications, reserve induction, and dense completion are
+proved analytically in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of the
+paper. AI assistants (Codex and Antigravity) contributed to proof exploration,
+verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{beh}
+M. Behzad, \emph{Graphs and their chromatic numbers}, Ph.D. thesis,
+Michigan State University, 1965.
+\bibitem{overfull}
+G. Chen, F. Folz, and S. Shan, A sharp form of the Overfull Conjecture,
+preprint, 2026.
+\href{https://arxiv.org/abs/2611.32763v2}{arXiv:2611.32763v2}.
+\bibitem{conform}
+G. Chen, F. Folz, and S. Shan, A proof of the Conformability Conjecture,
+preprint, 2026.
+\href{https://arxiv.org/abs/2612.08238v1}{arXiv:2612.08238v1}.
+\bibitem{dms}
+A. Dalal, J. McDonald, and S. Shan,
+\href{https://doi.org/10.1002/jgt.23268}{Total coloring graphs with large
+maximum degree}, \emph{J. Graph Theory} \textbf{110} (2025), no.~3, 249--262.
+Preprint, 2024. \href{https://arxiv.org/abs/2405.07382v1}{arXiv:2405.07382v1}.
+\bibitem{hmr}
+H. Hind, M. Molloy, and B. Reed,
+\href{https://doi.org/10.1137/S0097539795294578}{Total coloring with
+$\Delta+\operatorname{poly}(\log\Delta)$ colors},
+\emph{SIAM J. Comput.} \textbf{28} (1998), no.~3, 816--821.
+\bibitem{mr}
+M. Molloy and B. Reed,
+\href{https://doi.org/10.1007/PL00009820}{A bound on the total chromatic
+number}, \emph{Combinatorica} \textbf{18} (1998), no.~2, 241--280.
+\bibitem{multi}
+Q. Peng and P. Wu, One-color transport for edge and total coloring of
+multigraphs, preprint, 2026. \doi{10.5281/zenodo.24981298}.
+\bibitem{linear}
+Q. Peng and P. Wu, Total coloring graphs of linear maximum degree,
+preprint, 2026. \doi{10.5281/zenodo.24989181}.
+\bibitem{sparse}
+Q. Peng and P. Wu, Total coloring with prescribed edge colors on sparse
+graphs, preprint, 2026.
+\href{https://github.com/zxcipo753/total-coloring-sparse-prescribed-edges}{Manuscript and accompanying code}.
+\bibitem{eight}
+Q. Peng and P. Wu, Total colouring with eight extra colours in large
+maximum degree, preprint, 2026. \doi{10.5281/zenodo.24979181}.
+\bibitem{reed}
+B. Reed, $\omega$, $\Delta$, and $\chi$, \emph{J. Graph Theory}
+\textbf{27} (1998), no.~4, 177--212.
+\bibitem{viz64}
+V.~G. Vizing, On an estimate of the chromatic class of a $p$-graph,
+\emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\bibitem{viz68}
+V.~G. Vizing,
+\href{https://doi.org/10.1070/RM1968v023n06ABEH001252}{Some unsolved problems in graph theory},
+\emph{Russian Math. Surveys} \textbf{23} (1968), no.~6, 125--141.
+\end{thebibliography}
+\end{document}
